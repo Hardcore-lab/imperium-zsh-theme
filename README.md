@@ -1,18 +1,29 @@
 # Imperium for Zsh
 
-A two-line theme for Zsh and Oh My Zsh inspired by the Imperium of Man from Warhammer 40,000. Its layout and filled Powerline separators take inspiration from Powerlevel10k.
+**A Warhammer 40,000–inspired prompt for Zsh and Oh My Zsh.** Warm gold, deep red, and charcoal frame a two-line prompt with a vox clock, a Git standard, and an `EXCOMMUNICATUS` alert for failed commands.
 
-The left prompt shows your username, hostname, current directory, and Git branch. An asterisk marks local changes or untracked files. In detached HEAD, the theme shows the short commit hash.
+![Imperium running in Windows Terminal on WSL, showing the Git branch and filled Powerline separators](./imperium-terminal.png)
 
-The right prompt shows the `VOX` clock and the duration of the last command if it ran for more than three seconds. A failed command displays `EXCOMMUNICATUS` with its exit code.
+![Vox clock beside a measured command duration of 78 seconds](./imperium-timer.png)
+
+## Vox readout
+
+| Signal | What the prompt shows |
+| --- | --- |
+| **Host and directory** | Your username, hostname, and current directory. The lower line stays open for typing. |
+| **Git standard** | `⚑ main` for the current branch. A `*` marks tracked changes or untracked files. In detached HEAD, the theme shows a short commit hash. |
+| **VOX** | Local time in 24-hour format. A command that runs longer than three seconds adds its duration beside the clock. |
+| **EXCOMMUNICATUS** | A failed command adds its exit code on the right and turns the input chevron red. |
+
+Imperium is a single theme file. Git is optional and is used only for the branch and working-tree status. The layout and filled separators are inspired by [Powerlevel10k](https://github.com/romkatv/powerlevel10k).
 
 ## Installation
 
-Download [imperium.zsh-theme](./imperium.zsh-theme).
+Download [`imperium.zsh-theme`](./imperium.zsh-theme). A font with Powerline glyphs gives you the filled separators shown above. The options below cover terminals where those glyphs appear as boxes.
 
 ### Oh My Zsh
 
-From the directory where you downloaded the theme, run:
+Run this from the directory containing the downloaded theme:
 
 ```zsh
 theme_dir="${ZSH_CUSTOM:-${ZSH:-$HOME/.oh-my-zsh}/custom}/themes"
@@ -20,11 +31,22 @@ mkdir -p "$theme_dir"
 cp imperium.zsh-theme "$theme_dir/"
 ```
 
-Set `ZSH_THEME="imperium"` in `~/.zshrc` before Oh My Zsh loads, then run `exec zsh`.
+Set `ZSH_THEME="imperium"` in `~/.zshrc` before the line that loads Oh My Zsh, then run `exec zsh`.
 
 ### Standalone Zsh
 
-Add `source /path/to/imperium.zsh-theme` to `~/.zshrc`, then run `exec zsh`.
+Run this from the directory containing the downloaded theme:
+
+```zsh
+mkdir -p "$HOME/.zsh/themes"
+cp imperium.zsh-theme "$HOME/.zsh/themes/"
+```
+
+Add the following line to `~/.zshrc`, then run `exec zsh`:
+
+```zsh
+source "$HOME/.zsh/themes/imperium.zsh-theme"
+```
 
 ## Options
 
@@ -32,8 +54,12 @@ Set these variables in `~/.zshrc` before loading the theme or Oh My Zsh.
 
 | Setting | Effect |
 | --- | --- |
-| `IMPERIUM_POWERLINE=0` | Uses `>` and `<` as separators and keeps the Unicode icons. |
-| `IMPERIUM_ASCII=1` | Uses ASCII icons and separators. |
+| `IMPERIUM_POWERLINE=0` | Replaces the filled separators with `>` and `<` and keeps the Unicode icons. |
+| `IMPERIUM_ASCII=1` | Uses ASCII for both the icons and separators. |
 | `IMPERIUM_GIT=0` | Hides the Git segment. |
 
-Use a font with Powerline glyphs for filled separators. Run `sleep 4` to try the timer, or `false` to see the error indicator.
+Try `sleep 4` to see the timer and `false` to trigger `EXCOMMUNICATUS 1`.
+
+## Credits
+
+Imperium is an independent fan project inspired by the Imperium of Man from Warhammer 40,000. Warhammer 40,000 is a Games Workshop setting.
