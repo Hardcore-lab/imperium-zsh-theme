@@ -20,7 +20,7 @@ Imperium is a single theme file. Git is optional and is used only for the branch
 
 ## Installation
 
-Download [`imperium.zsh-theme`](./imperium.zsh-theme). A font with Powerline glyphs gives you the filled separators shown above. The options below cover terminals where those glyphs appear as boxes.
+Download [`imperium.zsh-theme`](./imperium.zsh-theme).
 
 ### Oh My Zsh
 
@@ -48,6 +48,19 @@ Add the following line to `~/.zshrc`, then run `exec zsh`:
 ```zsh
 source "$HOME/.zsh/themes/imperium.zsh-theme"
 ```
+
+## Fonts and Powerline
+
+Imperium uses Powerline glyphs for filled transitions between segments. [Download MesloLGS NF from the Powerlevel10k font guide](https://github.com/romkatv/powerlevel10k/blob/master/font.md#manual-font-installation), or use another font with Powerline glyphs.
+
+For **Windows Terminal with WSL**, install the downloaded `.ttf` files in Windows. In Windows Terminal, open **Settings**, select your Ubuntu or WSL profile, then choose **Appearance → Font face → MesloLGS NF**. Open a new tab to check the separators.
+
+If your terminal shows boxes at the segment boundaries or does not let you choose a font, set one of these options in `~/.zshrc` before the theme loads:
+
+- `IMPERIUM_POWERLINE=0` uses `>` and `<` for the separators and keeps the Unicode icons, including the Git flag.
+- `IMPERIUM_ASCII=1` uses ASCII for the separators and icons.
+
+Run `exec zsh` to apply the change.
 
 ## Options
 
