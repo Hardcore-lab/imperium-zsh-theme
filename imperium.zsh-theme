@@ -1,0 +1,80 @@
+# Imperium — a standalone Zsh and Oh My Zsh theme.
+autoload -Uz add-zsh-hook
+zmodload zsh/datetime
+setopt prompt_percent prompt_subst
+
+typeset -gF _imperium_started_at=0
+typeset -g _imperium_duration=''
+
+_imperium_start_command() {
+  _imperium_started_at=$EPOCHREALTIME
+}
+
+_imperium_update_duration() {
+  local LC_NUMERIC=C
+  local -F elapsed
+  _imperium_duration=''
+  if (( _imperium_started_at > 0 )); then
+    (( elapsed = EPOCHREALTIME - _imperium_started_at ))
+    _imperium_started_at=0
+    if (( elapsed > 3 )); then
+      printf -v _imperium_duration ' | %.1fs' "$elapsed"
+    fi
+  fi
+}
+
+_imperium_update_git() {
+  local prompt_bang=$options[promptbang]
+  emulate -L zsh
+  typeset -g _imperium_git=''
+  [[ ${IMPERIUM_GIT:-1} != 0 ]] || return 0
+  (( $+commands[git] )) || return 0
+
+  local git_status line branch oid label dirty=''
+  git_status=$(GIT_OPTIONAL_LOCKS=0 command git -c core.fsmonitor=false status --porcelain=v2 --branch --untracked-files=normal 2>/dev/null) || return 0
+
+  for line in ${(f)git_status}; do
+    case $line in
+      ('# branch.head '*) branch=${line#\# branch.head } ;;
+      ('# branch.oid '*) oid=${line#\# branch.oid } ;;
+      ('1 '*|'2 '*|'u '*|'? '*) dirty=' %F{220}*%F{229}' ;;
+    esac
+  done
+
+  [[ -n $branch ]] || return 0
+  if [[ $branch == '(detached)' ]]; then
+    branch="${oid[1,8]} (detached)"
+  fi
+
+  label=${(V)branch}
+  if (( ${#label} > 20 )); then
+    label="${label[1,17]}..."
+  fi
+  label=${label//\%/%%}
+  if [[ $prompt_bang == on ]]; then
+    label=${label//\!/!!}
+  fi
+  _imperium_git="%F{236}%K{52}${_imperium_left}%F{229} ${_imperium_standard} ${label}${dirty} %k%F{52}${_imperium_left}%f"
+}
+
+typeset -g _imperium_badge='✠' _imperium_cog='⚙' _imperium_standard='⚑'
+typeset -g _imperium_skull='☠' _imperium_arrow='❯' _imperium_frame='└─'
+typeset -g _imperium_left='>' _imperium_right='<'
+if [[ ${IMPERIUM_POWERLINE:-1} == 1 ]]; then
+  _imperium_left=$'\uE0B0' _imperium_right=$'\uE0B2'
+fi
+if [[ ${IMPERIUM_ASCII:-0} == 1 ]]; then
+  _imperium_badge='+' _imperium_cog='+' _imperium_standard='git'
+  _imperium_skull='!' _imperium_arrow='>' _imperium_frame='+-'
+  _imperium_left='>' _imperium_right='<'
+fi
+
+typeset -g _imperium_directory_end="%k%F{236}${_imperium_left}"
+
+PROMPT='%K{179}%F{233}%B ${_imperium_badge} IMPERIUM %b%F{179}%K{88}${_imperium_left}%F{230} %n@%m %F{88}%K{236}${_imperium_left}%F{255} ${_imperium_cog} %24<...<%2~%<< %F{236}${_imperium_git:-${_imperium_directory_end}}%k%f
+%F{240}${_imperium_frame}%f %(?.%F{179}.%F{203})%B${_imperium_arrow}%b%f '
+RPROMPT='%(?..%F{88}${_imperium_right}%K{88}%F{230} ${_imperium_skull} EXCOMMUNICATUS %? %k)%F{236}${_imperium_right}%K{236}%F{179} VOX %D{%H:%M}${_imperium_duration} %k%f'
+
+add-zsh-hook preexec _imperium_start_command
+add-zsh-hook precmd _imperium_update_duration
+add-zsh-hook precmd _imperium_update_git
