@@ -53,7 +53,7 @@ source "$HOME/.zsh/themes/imperium.zsh-theme"
 
 Imperium uses Powerline glyphs for filled transitions between segments. [Download MesloLGS NF from the Powerlevel10k font guide](https://github.com/romkatv/powerlevel10k/blob/master/font.md#manual-font-installation), or use another font with Powerline glyphs.
 
-For **Windows Terminal with WSL**, install the downloaded `.ttf` files in Windows. In Windows Terminal, open **Settings**, select your Ubuntu or WSL profile, then choose **Appearance → Font face → MesloLGS NF**. Open a new tab to check the separators.
+Install the downloaded `.ttf` files on the system running your terminal emulator. Select **MesloLGS NF** in that terminal’s font settings, then open a new tab or window to check the separators. If your shell runs in WSL, a container, or over SSH, install and select the font on the system that displays the terminal.
 
 If your terminal shows boxes at the segment boundaries or does not let you choose a font, set one of these options in `~/.zshrc` before the theme loads:
 
