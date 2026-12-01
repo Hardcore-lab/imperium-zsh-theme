@@ -1,5 +1,7 @@
 # Imperium for Zsh
 
+**English** · [Русский](./README.ru.md)
+
 **A Warhammer 40,000–inspired prompt for Zsh and Oh My Zsh.** Warm gold, deep red, and charcoal frame a two-line prompt with a vox clock, a Git standard, and an `EXCOMMUNICATUS` alert for failed commands.
 
 ![Imperium running in Windows Terminal on WSL, showing the Git branch and filled Powerline separators](./imperium-terminal.png)
