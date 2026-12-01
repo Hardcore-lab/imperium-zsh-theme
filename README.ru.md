@@ -1,6 +1,5 @@
-# Imperium для Zsh
-
-[English](./README.md) · **Русский**
+<h1 align="center">Imperium для Zsh</h1>
+<h3 align="center"><a href="./README.md">English</a> · <strong>Русский</strong></h3>
 
 **Тема для Zsh и Oh My Zsh в стилистике Империума из Warhammer 40,000.** Золото, глубокий красный и графитовый фон обрамляют двухстрочное приглашение с часами `VOX`, знаменем Git и сигналом `EXCOMMUNICATUS` при ошибке.
 
