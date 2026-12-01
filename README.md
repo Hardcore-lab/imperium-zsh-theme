@@ -1,6 +1,5 @@
-# Imperium for Zsh
-
-**English** · [Русский](./README.ru.md)
+<h1 align="center">Imperium for Zsh</h1>
+<h3 align="center"><strong>English</strong> · <a href="./README.ru.md">Русский</a></h3>
 
 **A Warhammer 40,000–inspired prompt for Zsh and Oh My Zsh.** Warm gold, deep red, and charcoal frame a two-line prompt with a vox clock, a Git standard, and an `EXCOMMUNICATUS` alert for failed commands.
 
