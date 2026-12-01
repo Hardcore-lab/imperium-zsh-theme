@@ -20,7 +20,7 @@ Imperium состоит из одного файла темы. Git нужен т
 
 ## Установка
 
-Скачай [`imperium.zsh-theme`](./imperium.zsh-theme). Для залитых переходов, как на скриншоте, выбери шрифт с символами Powerline. Если вместо них видны квадраты, используй настройки ниже.
+Скачай [`imperium.zsh-theme`](./imperium.zsh-theme).
 
 ### Oh My Zsh
 
@@ -48,6 +48,19 @@ cp imperium.zsh-theme "$HOME/.zsh/themes/"
 ```zsh
 source "$HOME/.zsh/themes/imperium.zsh-theme"
 ```
+
+## Шрифты и Powerline
+
+Imperium использует символы Powerline для залитых переходов между сегментами. [Скачай MesloLGS NF из инструкции Powerlevel10k](https://github.com/romkatv/powerlevel10k/blob/master/font.md#manual-font-installation) или выбери другой шрифт с поддержкой Powerline.
+
+Для **Windows Terminal с WSL** установи скачанные файлы `.ttf` в Windows. В настройках Windows Terminal выбери профиль Ubuntu или WSL, затем **Оформление → Шрифт → MesloLGS NF**. Открой новую вкладку, чтобы проверить разделители.
+
+Если на стыках сегментов видны квадраты или в терминале нельзя выбрать шрифт, добавь один из вариантов в `~/.zshrc` перед загрузкой темы:
+
+- `IMPERIUM_POWERLINE=0` заменяет разделители на `>` и `<`, сохраняя значки Unicode, в том числе флажок Git.
+- `IMPERIUM_ASCII=1` использует ASCII для разделителей и значков.
+
+Выполни `exec zsh`, чтобы применить настройку.
 
 ## Настройки
 
