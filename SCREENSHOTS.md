@@ -2,9 +2,13 @@
 
 [English README](./README.md) · [Русский README](./README.ru.md)
 
+## Windows Terminal preview
+
+![Imperium in Windows Terminal with filled separators, the Git branch, and VOX](./imperium-windows-preview.png)
+
 ## Display modes
 
-The four current screenshots were captured in Alacritty on WSL with **MesloLGS NF**.
+The following sessions were captured in Alacritty on WSL. The Powerline examples use **Cascadia Mono**, with **Segoe UI Symbol** as a fallback for glyphs such as the cross. The text-separator and ASCII examples use **MesloLGS NF**.
 
 ### Powerline
 
@@ -52,6 +56,15 @@ Fourteen captures from Windows Terminal and Codex are grouped by subject. The cr
 </details>
 
 ## Earlier previews
+
+<details>
+<summary>Earlier Powerline examples with MesloLGS NF</summary>
+
+![Earlier Powerline session with Git status and a timer](./screenshots/alacritty-meslo-git.png)
+
+![Earlier Powerline session showing the error status](./screenshots/alacritty-meslo-error.png)
+
+</details>
 
 <details>
 <summary>Earlier Alacritty captures with DejaVu Sans Mono</summary>

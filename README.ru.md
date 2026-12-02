@@ -3,7 +3,9 @@
 
 **Тема для Zsh и Oh My Zsh в стилистике Империума из Warhammer 40,000.** Золотые и бордовые сегменты Powerline показывают состояние Git, часы `VOX` и статус ошибки `EXCOMMUNICATUS`. Активное приглашение занимает две строки, а в истории остаётся одна.
 
-![Imperium в Alacritty под WSL с состоянием Git, компактной историей и замером 3,8 секунды](./imperium-terminal.png)
+![Imperium в Alacritty с веткой Git, компактной историей и таймером VOX](./imperium-terminal.png)
+
+Кадр из Alacritty под WSL со шрифтом Cascadia Mono.
 
 [Все три режима отображения и реальные кадры терминала](./SCREENSHOTS.md).
 

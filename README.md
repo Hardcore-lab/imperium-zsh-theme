@@ -3,7 +3,9 @@
 
 **A Warhammer 40,000–inspired theme for Zsh and Oh My Zsh.** Imperium pairs gold and crimson Powerline segments with Git status, a `VOX` clock, and `EXCOMMUNICATUS` alerts. The active prompt uses two lines, then collapses to a single line in terminal history.
 
-![Imperium in Alacritty on WSL with Git status, compact command history, and a 3.8-second timer](./imperium-terminal.png)
+![Imperium in Alacritty with a Git branch, compact history, and the VOX timer](./imperium-terminal.png)
+
+Captured in Alacritty on WSL with Cascadia Mono.
 
 [See all three display modes and real terminal screenshots](./SCREENSHOTS.md).
 
