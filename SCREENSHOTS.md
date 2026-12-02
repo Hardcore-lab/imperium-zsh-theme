@@ -4,9 +4,11 @@
 
 ## Display modes
 
+The four current screenshots were captured in Alacritty on WSL with **MesloLGS NF**.
+
 ### Powerline
 
-Real Zsh sessions recorded in Alacritty on WSL with the **MesloLGS NF** font. The first shows Git status and a long command. The second shows the saved duration in compact history and an exit-code alert in the active prompt.
+The first shows Git status and a long command. The second shows the saved duration in compact history and an exit-code alert in the active prompt.
 
 ![Active Imperium prompt and command timing](./imperium-terminal.png)
 
@@ -26,7 +28,7 @@ Standalone Zsh in Alacritty on WSL with `IMPERIUM_ASCII=1`. The branch, shortene
 
 ## Windows Terminal and Codex captures
 
-The owner’s fourteen captures are grouped by subject. The terminal areas are cropped to focus on the prompt. Wide captures omit unused horizontal space.
+Fourteen captures from Windows Terminal and Codex are grouped by subject. The crops focus on the prompt and trim unused space in wide terminal windows.
 
 <details>
 <summary>Windows Terminal — first runs, Git, Powerline, and VOX</summary>
