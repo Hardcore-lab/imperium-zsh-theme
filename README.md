@@ -11,12 +11,14 @@
 
 | Signal | What the prompt shows |
 | --- | --- |
-| **Host and directory** | Your username, hostname, and current directory. The lower line stays open for typing. |
+| **Host and directory** | Your username, hostname, and current directory. In Git projects, long paths keep the repository name and current folder, for example `forge/…/tests`. The lower line stays open for typing. |
 | **Git standard** | `⚑ main` for the current branch. A `*` marks tracked changes or untracked files. In detached HEAD, the theme shows a short commit hash. |
 | **VOX** | Local time in 24-hour format. A command that runs longer than three seconds adds its duration beside the clock. |
 | **EXCOMMUNICATUS** | A failed command adds its exit code on the right and turns the input chevron red. |
 
 Imperium is a single theme file. Git is optional and is used only for the branch and working-tree status. The layout and filled separators are inspired by [Powerlevel10k](https://github.com/romkatv/powerlevel10k).
+
+The active prompt uses two lines. After you press Enter, the previous prompt shrinks to a chevron so the command and its output are easier to scan in terminal scrollback.
 
 ## Installation
 
@@ -71,9 +73,14 @@ Set these variables in `~/.zshrc` before loading the theme or Oh My Zsh.
 | `IMPERIUM_POWERLINE=0` | Replaces the filled separators with `>` and `<` and keeps the Unicode icons. |
 | `IMPERIUM_ASCII=1` | Uses ASCII for both the icons and separators. |
 | `IMPERIUM_GIT=0` | Hides the Git segment. |
+| `IMPERIUM_TRANSIENT=0` | Keeps the full two-line prompt in terminal scrollback. |
 
 Try `sleep 4` to see the timer and `false` to trigger `EXCOMMUNICATUS 1`.
 
 ## Credits
 
 Imperium is an independent fan project inspired by the Imperium of Man from Warhammer 40,000. Warhammer 40,000 is a Games Workshop setting.
+
+## License
+
+The theme code is available under the [MIT License](./LICENSE).

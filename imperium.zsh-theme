@@ -5,12 +5,19 @@ setopt prompt_percent prompt_subst
 
 typeset -gF _imperium_started_at=0
 typeset -g _imperium_duration=''
+typeset -g _imperium_default_path='%24<...<%2~%<<'
+typeset -g _imperium_path=$_imperium_default_path
 
 _imperium_start_command() {
   _imperium_started_at=$EPOCHREALTIME
 }
 
 _imperium_update_duration() {
+  if (( ${+_imperium_full_prompt} )); then
+    PROMPT=$_imperium_full_prompt
+    RPROMPT=$_imperium_full_rprompt
+    unset _imperium_full_prompt _imperium_full_rprompt
+  fi
   local LC_NUMERIC=C
   local -F elapsed
   _imperium_duration=''
@@ -23,10 +30,46 @@ _imperium_update_duration() {
   fi
 }
 
+_imperium_compact_prompt() {
+  [[ $CONTEXT == start && ${IMPERIUM_TRANSIENT:-1} == 1 ]] || return 0
+  typeset -g _imperium_full_prompt=$PROMPT _imperium_full_rprompt=$RPROMPT
+  PROMPT='%F{179}${_imperium_arrow}%f '
+  RPROMPT=''
+  zle .reset-prompt
+}
+
+_imperium_update_project_path() {
+  local root cwd=${PWD:A} relative label ellipsis='…'
+  root=$(command git rev-parse --show-toplevel 2>/dev/null) || return 0
+  [[ $cwd == "$root" || $cwd == "${root%/}/"* ]] || return 0
+
+  label=${root:t}
+  if [[ $root == / ]]; then
+    label=/
+  elif [[ ${root:h} == ${HOME:A} ]]; then
+    label="~/$label"
+  fi
+
+  if [[ $cwd != "$root" ]]; then
+    relative=${cwd#"${root%/}/"}
+    [[ ${IMPERIUM_ASCII:-0} == 1 ]] && ellipsis='...'
+    [[ $relative == */* ]] && label="${label%/}/$ellipsis"
+    label="${label%/}/${relative:t}"
+  fi
+
+  label=${(V)label}
+  label=${label//\%/%%}
+  if [[ $1 == on ]]; then
+    label=${label//\!/!!}
+  fi
+  _imperium_path=$label
+}
+
 _imperium_update_git() {
   local prompt_bang=$options[promptbang]
   emulate -L zsh
   typeset -g _imperium_git=''
+  _imperium_path=$_imperium_default_path
   [[ ${IMPERIUM_GIT:-1} != 0 ]] || return 0
   (( $+commands[git] )) || return 0
 
@@ -42,6 +85,7 @@ _imperium_update_git() {
   done
 
   [[ -n $branch ]] || return 0
+  _imperium_update_project_path "$prompt_bang"
   if [[ $branch == '(detached)' ]]; then
     branch="${oid[1,8]} (detached)"
   fi
@@ -71,10 +115,16 @@ fi
 
 typeset -g _imperium_directory_end="%k%F{236}${_imperium_left}"
 
-PROMPT='%K{179}%F{233}%B ${_imperium_badge} IMPERIUM %b%F{179}%K{88}${_imperium_left}%F{230} %n@%m %F{88}%K{236}${_imperium_left}%F{255} ${_imperium_cog} %24<...<%2~%<< %F{236}${_imperium_git:-${_imperium_directory_end}}%k%f
+PROMPT='%K{179}%F{233}%B ${_imperium_badge} IMPERIUM %b%F{179}%K{88}${_imperium_left}%F{230} %n@%m %F{88}%K{236}${_imperium_left}%F{255} ${_imperium_cog} ${_imperium_path} %F{236}${_imperium_git:-${_imperium_directory_end}}%k%f
 %F{240}${_imperium_frame}%f %(?.%F{179}.%F{203})%B${_imperium_arrow}%b%f '
 RPROMPT='%(?..%F{88}${_imperium_right}%K{88}%F{230} ${_imperium_skull} EXCOMMUNICATUS %? %k)%F{236}${_imperium_right}%K{236}%F{179} VOX %D{%H:%M}${_imperium_duration} %k%f'
+unset _imperium_full_prompt _imperium_full_rprompt
 
 add-zsh-hook preexec _imperium_start_command
 add-zsh-hook precmd _imperium_update_duration
 add-zsh-hook precmd _imperium_update_git
+
+if [[ -o interactive ]]; then
+  autoload -Uz add-zle-hook-widget
+  add-zle-hook-widget line-finish _imperium_compact_prompt
+fi
