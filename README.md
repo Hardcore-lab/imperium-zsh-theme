@@ -1,7 +1,7 @@
 <h1 align="center">Imperium for Zsh</h1>
 <h3 align="center"><strong>English</strong> · <a href="./README.ru.md">Русский</a></h3>
 
-**A Warhammer 40,000–inspired prompt for Zsh and Oh My Zsh.** Warm gold, deep red, and charcoal frame a two-line prompt with a vox clock, a Git standard, and an `EXCOMMUNICATUS` alert for failed commands.
+**A Warhammer 40,000–inspired theme for Zsh and Oh My Zsh.** The active prompt pairs gold-and-crimson Powerline segments with Git status, a `VOX` clock, and `EXCOMMUNICATUS` exit-code alerts. Past commands use a compact prompt that keeps the clock and timing in view.
 
 ![Real Alacritty session showing compact command history, a modified Git working tree, and the active VOX timer](./imperium-terminal.png)
 
@@ -24,34 +24,39 @@ In this Alacritty session on WSL, the previous check keeps its `3.8s` in scrollb
 
 ## Installation
 
-Download [`imperium.zsh-theme`](./imperium.zsh-theme).
+Run the commands for your setup from any directory. The download commands use `curl`.
 
 ### Oh My Zsh
 
-Run this from the directory containing the downloaded theme:
+Download the theme to your Oh My Zsh custom themes directory.
 
 ```zsh
 theme_dir="${ZSH_CUSTOM:-${ZSH:-$HOME/.oh-my-zsh}/custom}/themes"
-mkdir -p "$theme_dir"
-cp imperium.zsh-theme "$theme_dir/"
+mkdir -p "$theme_dir" && curl -fsSL https://raw.githubusercontent.com/Hardcore-lab/imperium-zsh-theme/main/imperium.zsh-theme -o "$theme_dir/imperium.zsh-theme"
 ```
 
-Set `ZSH_THEME="imperium"` in `~/.zshrc` before the line that loads Oh My Zsh, then run `exec zsh`.
+In `~/.zshrc`, set or replace `ZSH_THEME` before the line that loads Oh My Zsh:
+
+```zsh
+ZSH_THEME="imperium"
+```
 
 ### Standalone Zsh
 
-Run this from the directory containing the downloaded theme:
+Download the theme to `~/.zsh/themes`.
 
 ```zsh
-mkdir -p "$HOME/.zsh/themes"
-cp imperium.zsh-theme "$HOME/.zsh/themes/"
+theme_dir="$HOME/.zsh/themes"
+mkdir -p "$theme_dir" && curl -fsSL https://raw.githubusercontent.com/Hardcore-lab/imperium-zsh-theme/main/imperium.zsh-theme -o "$theme_dir/imperium.zsh-theme"
 ```
 
-Add the following line to `~/.zshrc`, then run `exec zsh`:
+Add this line to `~/.zshrc`:
 
 ```zsh
 source "$HOME/.zsh/themes/imperium.zsh-theme"
 ```
+
+After editing `~/.zshrc`, run `exec zsh` to load Imperium.
 
 ## Fonts and Powerline
 
@@ -78,6 +83,15 @@ Set these variables in `~/.zshrc` before loading the theme or Oh My Zsh.
 | `IMPERIUM_TRANSIENT=0` | Keeps the full two-line prompt in terminal scrollback. |
 
 Try `sleep 4` to see the timer and `false` to trigger `EXCOMMUNICATUS 1`.
+
+<details>
+<summary>More screenshots from Windows Terminal</summary>
+
+![Imperium in the Oh My Zsh Git repository with filled Powerline separators](./imperium-windows-git.png)
+
+![Windows Terminal showing VOX and the 78-second duration of a package update](./imperium-windows-timer.png)
+
+</details>
 
 ## Credits
 

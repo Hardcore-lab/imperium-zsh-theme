@@ -1,7 +1,7 @@
 <h1 align="center">Imperium для Zsh</h1>
 <h3 align="center"><a href="./README.md">English</a> · <strong>Русский</strong></h3>
 
-**Тема для Zsh и Oh My Zsh в стилистике Империума из Warhammer 40,000.** Золото, глубокий красный и графитовый фон обрамляют двухстрочное приглашение с часами `VOX`, знаменем Git и сигналом `EXCOMMUNICATUS` при ошибке.
+**Тема для Zsh и Oh My Zsh в стилистике Империума из Warhammer 40,000.** В активном приглашении — золотые и бордовые сегменты Powerline, состояние Git, часы `VOX` и сигнал `EXCOMMUNICATUS` при ошибке. Выполненные команды остаются в компактной истории с часами и временем выполнения долгих команд.
 
 ![Сеанс Alacritty с компактной историей команд, изменениями в Git и таймером VOX в активном приглашении](./imperium-terminal.png)
 
@@ -24,34 +24,39 @@ Imperium состоит из одного файла темы. Git нужен т
 
 ## Установка
 
-Скачай [`imperium.zsh-theme`](./imperium.zsh-theme).
+Выбери свой вариант установки. Команды скачивания используют `curl` и работают из любого каталога.
 
 ### Oh My Zsh
 
-Выполни команды из каталога, куда скачал тему:
+Скачай тему в каталог пользовательских тем Oh My Zsh.
 
 ```zsh
 theme_dir="${ZSH_CUSTOM:-${ZSH:-$HOME/.oh-my-zsh}/custom}/themes"
-mkdir -p "$theme_dir"
-cp imperium.zsh-theme "$theme_dir/"
+mkdir -p "$theme_dir" && curl -fsSL https://raw.githubusercontent.com/Hardcore-lab/imperium-zsh-theme/main/imperium.zsh-theme -o "$theme_dir/imperium.zsh-theme"
 ```
 
-Укажи `ZSH_THEME="imperium"` в `~/.zshrc` перед загрузкой Oh My Zsh и выполни `exec zsh`.
+В `~/.zshrc` добавь или замени `ZSH_THEME` перед строкой загрузки Oh My Zsh:
+
+```zsh
+ZSH_THEME="imperium"
+```
 
 ### Обычный Zsh
 
-Выполни команды из каталога, куда скачал тему:
+Скачай тему в `~/.zsh/themes`.
 
 ```zsh
-mkdir -p "$HOME/.zsh/themes"
-cp imperium.zsh-theme "$HOME/.zsh/themes/"
+theme_dir="$HOME/.zsh/themes"
+mkdir -p "$theme_dir" && curl -fsSL https://raw.githubusercontent.com/Hardcore-lab/imperium-zsh-theme/main/imperium.zsh-theme -o "$theme_dir/imperium.zsh-theme"
 ```
 
-Добавь эту строку в `~/.zshrc` и выполни `exec zsh`:
+Добавь эту строку в `~/.zshrc`:
 
 ```zsh
 source "$HOME/.zsh/themes/imperium.zsh-theme"
 ```
+
+После правки `~/.zshrc` выполни `exec zsh`, чтобы загрузить Imperium.
 
 ## Шрифты и Powerline
 
@@ -78,6 +83,15 @@ Imperium использует символы Powerline для залитых п�
 | `IMPERIUM_TRANSIENT=0` | Оставляет полное двухстрочное приглашение в истории терминала. |
 
 Выполни `sleep 4`, чтобы проверить таймер, или `false`, чтобы увидеть `EXCOMMUNICATUS 1`.
+
+<details>
+<summary>Ещё кадры из Windows Terminal</summary>
+
+![Imperium в Git-репозитории Oh My Zsh с залитыми переходами Powerline](./imperium-windows-git.png)
+
+![Windows Terminal с часами VOX и таймером обновления пакетов длительностью 78 секунд](./imperium-windows-timer.png)
+
+</details>
 
 ## Источники вдохновения
 
