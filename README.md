@@ -84,14 +84,7 @@ Set these variables in `~/.zshrc` before loading the theme or Oh My Zsh.
 
 Try `sleep 4` to see the timer and `false` to trigger `EXCOMMUNICATUS 1`.
 
-<details>
-<summary>More screenshots from Windows Terminal</summary>
-
-![Imperium in the Oh My Zsh Git repository with filled Powerline separators](./imperium-windows-git.png)
-
-![Windows Terminal showing VOX and the 78-second duration of a package update](./imperium-windows-timer.png)
-
-</details>
+[See the full screenshot gallery](./SCREENSHOTS.md) for user captures, font troubleshooting, and earlier previews.
 
 ## Credits
 

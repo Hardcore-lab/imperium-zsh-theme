@@ -84,14 +84,7 @@ Imperium использует символы Powerline для залитых п�
 
 Выполни `sleep 4`, чтобы проверить таймер, или `false`, чтобы увидеть `EXCOMMUNICATUS 1`.
 
-<details>
-<summary>Ещё кадры из Windows Terminal</summary>
-
-![Imperium в Git-репозитории Oh My Zsh с залитыми переходами Powerline](./imperium-windows-git.png)
-
-![Windows Terminal с часами VOX и таймером обновления пакетов длительностью 78 секунд](./imperium-windows-timer.png)
-
-</details>
+[Полная галерея скриншотов](./SCREENSHOTS.md) включает пользовательские кадры, примеры настройки шрифта и ранние версии темы.
 
 ## Источники вдохновения
 
