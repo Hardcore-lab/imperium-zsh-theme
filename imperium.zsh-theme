@@ -43,6 +43,8 @@ _imperium_compact_prompt() {
 }
 
 _imperium_update_docker() {
+  local prompt_bang=$options[promptbang]
+  emulate -L zsh
   if [[ ${IMPERIUM_DOCKER:-0} != 1 ]] || (( ! $+commands[docker] || ! $+commands[timeout] )); then
     _imperium_docker=''
     _imperium_docker_checked=0
@@ -52,11 +54,28 @@ _imperium_update_docker() {
   (( EPOCHSECONDS - _imperium_docker_checked >= 5 )) || return 0
   _imperium_docker_checked=$EPOCHSECONDS
   _imperium_docker=''
-  local containers
-  containers=$(command timeout -k 0.1s 0.25s docker ps -q 2>/dev/null) || return 0
-  local -a running
-  running=(${(f)containers})
-  _imperium_docker="Docker ${#running} | "
+  local output context count
+  local -a lines
+  output=$(command timeout -k 0.1s 0.25s sh -c '
+    context=$(docker context show) || exit 1
+    printf "%s\n" "$context"
+    if [ "$context" = default ]; then
+      exec docker ps -q
+    fi
+    exec docker --context "$context" ps -q
+  ' 2>/dev/null) || return 0
+  lines=(${(f)output})
+  (( ${#lines} > 0 )) || return 0
+  context=$lines[1]
+  count=$(( ${#lines} - 1 ))
+  if [[ $context == default ]]; then
+    _imperium_docker="Docker $count | "
+  else
+    context=${(V)context}
+    context=${context//\%/%%}
+    [[ $prompt_bang == on ]] && context=${context//\!/!!}
+    _imperium_docker="Docker $context: $count | "
+  fi
 }
 
 _imperium_update_project_path() {

@@ -86,7 +86,7 @@ Set these variables in `.zshrc` before loading the theme or Oh My Zsh. Then run 
 | `IMPERIUM_ASCII=1` | Uses ASCII for both separators and icons. |
 | `IMPERIUM_GIT=0` | Disables Git status and uses the ordinary Zsh path display. |
 | `IMPERIUM_TRANSIENT=0` | Keeps the full two-line prompt in terminal history. |
-| `IMPERIUM_DOCKER=1` | Shows the number of running containers in the active Docker context. Requires Docker and GNU `timeout`. The count refreshes on a new prompt at most every five seconds. |
+| `IMPERIUM_DOCKER=1` | Shows the number of running containers and names the active context when it differs from `default`, for example `Docker staging: 2`. Requires Docker and GNU `timeout`. The count refreshes on a new prompt at most every five seconds. |
 
 The compact prompt keeps the clock and the previous command’s duration on the right when there is room.
 
