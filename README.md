@@ -7,7 +7,7 @@
 
 Captured in Alacritty on WSL with Cascadia Mono.
 
-[See all three display modes and real terminal screenshots](./SCREENSHOTS.md).
+[View current Powerline screenshots](./SCREENSHOTS.md).
 
 ## Installation
 

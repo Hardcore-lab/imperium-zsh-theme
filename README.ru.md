@@ -7,7 +7,7 @@
 
 Кадр из Alacritty под WSL со шрифтом Cascadia Mono.
 
-[Все три режима отображения и реальные кадры терминала](./SCREENSHOTS.md).
+[Актуальные скриншоты Powerline](./SCREENSHOTS.md).
 
 ## Установка
 
