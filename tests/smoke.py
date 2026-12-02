@@ -17,7 +17,7 @@ from pathlib import Path
 
 THEME = Path(__file__).resolve().parents[1] / "imperium.zsh-theme"
 PROMPT_READY = b"\x1b[?2004h"
-DURATION = r"VOX \d{2}:\d{2} \| \d+\.\ds"
+DURATION = r"\d+\.\ds \| VOX \d{2}:\d{2}"
 
 
 def read_prompt(terminal):
