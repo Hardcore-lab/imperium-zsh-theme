@@ -61,6 +61,10 @@ Run `sleep 4` to see the duration beside `VOX`, then run `false` to see `EXCOMMU
 
 `stash:2` means there are two Git stash entries. Stash and divergence counts use a muted color, while conflicts stay bright red. The hostname turns gold in SSH sessions. A red `ROOT` label marks shells running as root.
 
+![Imperium showing the red ROOT label in a test shell](./imperium-root-preview.png)
+
+[Compare the regular and root prompts](./SCREENSHOTS.md#root-shell-indicator).
+
 Git shows `MERGE` or `REBASE` while that operation is in progress. `CONFLICT` marks unresolved files and can appear alongside either label.
 
 <details>
