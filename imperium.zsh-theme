@@ -60,8 +60,7 @@ _imperium_update_docker() {
 }
 
 _imperium_update_project_path() {
-  local root cwd=${PWD:A} relative label ellipsis='…'
-  root=$(command git rev-parse --show-toplevel 2>/dev/null) || return 0
+  local root=$2 cwd=${PWD:A} relative label ellipsis='…'
   [[ $cwd == "$root" || $cwd == "${root%/}/"* ]] || return 0
 
   label=${root:t}
@@ -94,19 +93,32 @@ _imperium_update_git() {
   [[ ${IMPERIUM_GIT:-1} != 0 ]] || return 0
   (( $+commands[git] )) || return 0
 
-  local git_status line branch oid label dirty=''
+  local git_status line branch oid label dirty='' conflict='' operation=''
+  local git_paths git_dir
   git_status=$(GIT_OPTIONAL_LOCKS=0 command git -c core.fsmonitor=false status --porcelain=v2 --branch --untracked-files=normal 2>/dev/null) || return 0
 
   for line in ${(f)git_status}; do
     case $line in
       ('# branch.head '*) branch=${line#\# branch.head } ;;
       ('# branch.oid '*) oid=${line#\# branch.oid } ;;
-      ('1 '*|'2 '*|'u '*|'? '*) dirty=' %F{220}*%F{229}' ;;
+      ('u '*)
+        dirty=' %F{220}*%F{229}'
+        conflict=' %F{203}CONFLICT%F{229}'
+        ;;
+      ('1 '*|'2 '*|'? '*) dirty=' %F{220}*%F{229}' ;;
     esac
   done
 
   [[ -n $branch ]] || return 0
-  _imperium_update_project_path "$prompt_bang"
+  if git_paths=$(command git rev-parse --absolute-git-dir --show-toplevel 2>/dev/null); then
+    git_dir=${git_paths%%$'\n'*}
+    _imperium_update_project_path "$prompt_bang" "${git_paths#*$'\n'}"
+    if [[ -d $git_dir/rebase-merge || -d $git_dir/rebase-apply ]]; then
+      operation=' %F{220}REBASE%F{229}'
+    elif [[ -f $git_dir/MERGE_HEAD ]]; then
+      operation=' %F{220}MERGE%F{229}'
+    fi
+  fi
   if [[ $branch == '(detached)' ]]; then
     branch="${oid[1,8]} (detached)"
   fi
@@ -119,7 +131,7 @@ _imperium_update_git() {
   if [[ $prompt_bang == on ]]; then
     label=${label//\!/!!}
   fi
-  _imperium_git="%F{236}%K{52}${_imperium_left}%F{229} ${_imperium_standard} ${label}${dirty} %k%F{52}${_imperium_left}%f"
+  _imperium_git="%F{236}%K{52}${_imperium_left}%F{229} ${_imperium_standard} ${label}${dirty}${operation}${conflict} %k%F{52}${_imperium_left}%f"
 }
 
 typeset -g _imperium_badge='✠' _imperium_cog='⚙' _imperium_standard='⚑'

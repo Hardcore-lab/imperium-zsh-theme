@@ -57,6 +57,8 @@ Run `sleep 4` to see the duration beside `VOX`, then run `false` to see `EXCOMMU
 
 ![EXCOMMUNICATUS 1 and a preserved VOX timer](./imperium-timer.png)
 
+Git shows `MERGE` or `REBASE` while that operation is in progress. `CONFLICT` marks unresolved files and can appear alongside either label.
+
 ## Configuration
 
 For filled transitions, use a font with Powerline glyphs such as [MesloLGS NF](https://github.com/romkatv/powerlevel10k/blob/master/font.md#manual-font-installation). Install it on the machine that displays the terminal and select it in the terminal’s font settings. This applies when the shell runs inside WSL, a container, or over SSH.

@@ -57,6 +57,8 @@ source "$HOME/.zsh/themes/imperium.zsh-theme"
 
 ![EXCOMMUNICATUS 1 и длительность предыдущей команды рядом с VOX](./imperium-timer.png)
 
+Git показывает `MERGE` или `REBASE` во время соответствующей операции. Метка `CONFLICT` означает, что остались неразрешённые конфликты, и может появиться рядом с любой из этих меток.
+
 ## Настройки
 
 Для залитых переходов нужен шрифт с символами Powerline, например [MesloLGS NF](https://github.com/romkatv/powerlevel10k/blob/master/font.md#manual-font-installation). Установи его в системе, которая отображает терминал, и выбери шрифт в настройках терминала. Это относится и к оболочке в WSL, контейнере или сеансе SSH.
