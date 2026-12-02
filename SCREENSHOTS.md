@@ -2,13 +2,27 @@
 
 [English README](./README.md) · [Русский README](./README.ru.md)
 
-## Current release
+## Display modes
+
+### Powerline
 
 Real Zsh sessions recorded in Alacritty on WSL with the **MesloLGS NF** font. The first shows Git status and a long command. The second shows the saved duration in compact history and an exit-code alert in the active prompt.
 
 ![Active Imperium prompt and command timing](./imperium-terminal.png)
 
 ![Compact history and EXCOMMUNICATUS exit code](./imperium-timer.png)
+
+### Text separators with Unicode icons
+
+Oh My Zsh in Alacritty on WSL with `IMPERIUM_POWERLINE=0`. The branch keeps its flag while the filled transitions become plain separators.
+
+![Oh My Zsh with text separators and the Unicode Git flag](./screenshots/imperium-unicode.png)
+
+### Full ASCII
+
+Standalone Zsh in Alacritty on WSL with `IMPERIUM_ASCII=1`. The branch, shortened path, clock, and timer use ASCII characters.
+
+![Standalone Zsh showing the full ASCII mode and command timer](./screenshots/imperium-ascii.png)
 
 ## Windows Terminal and Codex captures
 

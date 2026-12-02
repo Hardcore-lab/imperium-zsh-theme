@@ -84,7 +84,7 @@ Set these variables in `~/.zshrc` before loading the theme or Oh My Zsh.
 
 Try `sleep 4` to see the timer and `false` to trigger `EXCOMMUNICATUS 1`.
 
-[See the full screenshot gallery](./SCREENSHOTS.md) for user captures, font troubleshooting, and earlier previews.
+See [all three display modes](./SCREENSHOTS.md#display-modes) or browse [the full gallery](./SCREENSHOTS.md), including real Windows Terminal and Codex captures.
 
 ## Credits
 
