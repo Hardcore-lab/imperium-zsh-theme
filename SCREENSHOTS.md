@@ -14,6 +14,12 @@ After the completed prompt collapses, its duration remains visible in scrollback
 
 ![Compact history and the EXCOMMUNICATUS exit-code alert](./imperium-timer.png)
 
+## Git stash
+
+Two real stash entries appear in `git stash list`. Imperium shows their count beside the branch as `stash:2`.
+
+![Git stash list with two entries and stash:2 in the Imperium prompt](./imperium-stash-preview.png)
+
 ## Docker
 
 The optional Docker count appears before the duration, and VOX stays at the right edge. The container count is simulated. The command duration was measured in Zsh.
