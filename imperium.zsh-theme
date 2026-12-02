@@ -56,7 +56,7 @@ _imperium_update_docker() {
   containers=$(command timeout -k 0.1s 0.25s docker ps -q 2>/dev/null) || return 0
   local -a running
   running=(${(f)containers})
-  _imperium_docker=" | Docker ${#running}"
+  _imperium_docker="Docker ${#running} | "
 }
 
 _imperium_update_project_path() {
@@ -138,7 +138,7 @@ typeset -g _imperium_directory_end="%k%F{236}${_imperium_left}"
 
 PROMPT='%K{179}%F{233}%B ${_imperium_badge} IMPERIUM %b%F{179}%K{88}${_imperium_left}%F{230} %n@%m %F{88}%K{236}${_imperium_left}%F{255} ${_imperium_cog} ${_imperium_path} %F{236}${_imperium_git:-${_imperium_directory_end}}%k%f
 %F{240}${_imperium_frame}%f %(?.%F{179}.%F{203})%B${_imperium_arrow}%b%f '
-RPROMPT='%(?..%F{88}${_imperium_right}%K{88}%F{230} ${_imperium_skull} EXCOMMUNICATUS %? %k)%F{236}${_imperium_right}%K{236}%F{179} VOX ${_imperium_clock}${_imperium_duration}${_imperium_docker} %k%f'
+RPROMPT='%(?..%F{88}${_imperium_right}%K{88}%F{230} ${_imperium_skull} EXCOMMUNICATUS %? %k)%F{236}${_imperium_right}%K{236}%F{179} ${_imperium_docker}VOX ${_imperium_clock}${_imperium_duration} %k%f'
 unset _imperium_full_prompt _imperium_full_rprompt
 
 add-zsh-hook preexec _imperium_start_command
