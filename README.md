@@ -3,9 +3,7 @@
 
 **A Warhammer 40,000–inspired prompt for Zsh and Oh My Zsh.** Warm gold, deep red, and charcoal frame a two-line prompt with a vox clock, a Git standard, and an `EXCOMMUNICATUS` alert for failed commands.
 
-![Imperium running in Windows Terminal on WSL, showing the Git branch and filled Powerline separators](./imperium-terminal.png)
-
-![Vox clock beside a measured command duration of 78 seconds](./imperium-timer.png)
+![Real Alacritty session showing compact command history, a modified Git working tree, and the active VOX timer](./imperium-terminal.png)
 
 ## Vox readout
 
@@ -19,6 +17,10 @@
 Imperium is a single theme file. Git is optional and is used only for the branch and working-tree status. The layout and filled separators are inspired by [Powerlevel10k](https://github.com/romkatv/powerlevel10k).
 
 The active prompt uses two lines. After you press Enter, the previous prompt shrinks to a chevron so the command and its output are easier to scan in terminal scrollback. The VOX clock stays on the right when there is room, along with the duration of a command that took more than three seconds.
+
+![A failed fixture lookup displaying EXCOMMUNICATUS 1 below a successful 3.8-second run](./imperium-timer.png)
+
+In this Alacritty session on WSL, the previous check keeps its `3.8s` in scrollback. The active prompt reports the failed fixture lookup as `EXCOMMUNICATUS 1`.
 
 ## Installation
 
