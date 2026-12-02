@@ -20,7 +20,7 @@
 ```zsh
 theme_dir="${ZSH_CUSTOM:-${ZSH:-$HOME/.oh-my-zsh}/custom}/themes"
 mkdir -p "$theme_dir" &&
-  curl -fsSL https://raw.githubusercontent.com/Hardcore-lab/imperium-zsh-theme/main/imperium.zsh-theme \
+  curl -fsSL https://raw.githubusercontent.com/Hardcore-lab/zsh-theme-warhammer40k/main/imperium.zsh-theme \
     -o "$theme_dir/imperium.zsh-theme"
 ```
 
@@ -37,7 +37,7 @@ ZSH_THEME="imperium"
 ```zsh
 theme_dir="$HOME/.zsh/themes"
 mkdir -p "$theme_dir" &&
-  curl -fsSL https://raw.githubusercontent.com/Hardcore-lab/imperium-zsh-theme/main/imperium.zsh-theme \
+  curl -fsSL https://raw.githubusercontent.com/Hardcore-lab/zsh-theme-warhammer40k/main/imperium.zsh-theme \
     -o "$theme_dir/imperium.zsh-theme"
 ```
 
