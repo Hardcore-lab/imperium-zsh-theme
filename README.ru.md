@@ -59,6 +59,19 @@ source "$HOME/.zsh/themes/imperium.zsh-theme"
 
 Git показывает `MERGE` или `REBASE` во время соответствующей операции. Метка `CONFLICT` означает, что остались неразрешённые конфликты, и может появиться рядом с любой из этих меток.
 
+<details>
+<summary>Docker, таймер и конфликты Git</summary>
+
+Число контейнеров демонстрационное. Длительность команды и конфликты Git сняты в реальных сеансах Zsh.
+
+![Два контейнера Docker, длительность команды четыре секунды и часы VOX с правого края](./imperium-docker-preview.png)
+
+![Метки MERGE и CONFLICT рядом с веткой main](./imperium-merge-preview.png)
+
+![Метки REBASE и CONFLICT рядом с хешем коммита в detached HEAD](./imperium-rebase-preview.png)
+
+</details>
+
 ## Настройки
 
 Для залитых переходов нужен шрифт с символами Powerline, например [MesloLGS NF](https://github.com/romkatv/powerlevel10k/blob/master/font.md#manual-font-installation). Установи его в системе, которая отображает терминал, и выбери шрифт в настройках терминала. Это относится и к оболочке в WSL, контейнере или сеансе SSH.

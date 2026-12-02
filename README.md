@@ -59,6 +59,19 @@ Run `sleep 4` to see the duration beside `VOX`, then run `false` to see `EXCOMMU
 
 Git shows `MERGE` or `REBASE` while that operation is in progress. `CONFLICT` marks unresolved files and can appear alongside either label.
 
+<details>
+<summary>Docker timing and Git conflicts</summary>
+
+The Docker count is simulated. The command duration and Git conflicts were recorded in live Zsh sessions.
+
+![Docker shows two running containers, a four-second command duration, and the VOX clock at the far right](./imperium-docker-preview.png)
+
+![MERGE and CONFLICT next to the main branch](./imperium-merge-preview.png)
+
+![REBASE and CONFLICT next to a detached Git commit](./imperium-rebase-preview.png)
+
+</details>
+
 ## Configuration
 
 For filled transitions, use a font with Powerline glyphs such as [MesloLGS NF](https://github.com/romkatv/powerlevel10k/blob/master/font.md#manual-font-installation). Install it on the machine that displays the terminal and select it in the terminal’s font settings. This applies when the shell runs inside WSL, a container, or over SSH.
