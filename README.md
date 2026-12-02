@@ -57,6 +57,8 @@ Run `sleep 4` to see the duration beside `VOX`, then run `false` to see `EXCOMMU
 
 ![EXCOMMUNICATUS 1 and a preserved VOX timer](./imperium-timer.png)
 
+`↑2 ↓1` means the branch is two commits ahead of its locally known upstream and one commit behind. Zero counts are hidden. The ASCII mode uses `+2 -1`. Run `git fetch` to update remote-tracking branches.
+
 Git shows `MERGE` or `REBASE` while that operation is in progress. `CONFLICT` marks unresolved files and can appear alongside either label.
 
 <details>

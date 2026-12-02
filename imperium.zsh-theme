@@ -94,13 +94,18 @@ _imperium_update_git() {
   (( $+commands[git] )) || return 0
 
   local git_status line branch oid label dirty='' conflict='' operation=''
-  local git_paths git_dir
+  local git_paths git_dir counts ahead=0 behind=0 divergence=''
   git_status=$(GIT_OPTIONAL_LOCKS=0 command git -c core.fsmonitor=false status --porcelain=v2 --branch --untracked-files=normal 2>/dev/null) || return 0
 
   for line in ${(f)git_status}; do
     case $line in
       ('# branch.head '*) branch=${line#\# branch.head } ;;
       ('# branch.oid '*) oid=${line#\# branch.oid } ;;
+      ('# branch.ab +'<->' -'<->)
+        counts=${line#\# branch.ab +}
+        ahead=${counts%% *}
+        behind=${counts##* -}
+        ;;
       ('u '*)
         dirty=' %F{220}*%F{229}'
         conflict=' %F{203}CONFLICT%F{229}'
@@ -131,12 +136,15 @@ _imperium_update_git() {
   if [[ $prompt_bang == on ]]; then
     label=${label//\!/!!}
   fi
-  _imperium_git="%F{236}%K{52}${_imperium_left}%F{229} ${_imperium_standard} ${label}${dirty}${operation}${conflict} %k%F{52}${_imperium_left}%f"
+  [[ $ahead != 0 ]] && divergence+=" ${_imperium_ahead}$ahead"
+  [[ $behind != 0 ]] && divergence+=" ${_imperium_behind}$behind"
+  _imperium_git="%F{236}%K{52}${_imperium_left}%F{229} ${_imperium_standard} ${label}${divergence}${dirty}${operation}${conflict} %k%F{52}${_imperium_left}%f"
 }
 
 typeset -g _imperium_badge='✠' _imperium_cog='⚙' _imperium_standard='⚑'
 typeset -g _imperium_skull='☠' _imperium_arrow='❯' _imperium_frame='└─'
 typeset -g _imperium_left='>' _imperium_right='<'
+typeset -g _imperium_ahead='↑' _imperium_behind='↓'
 if [[ ${IMPERIUM_POWERLINE:-1} == 1 ]]; then
   _imperium_left=$'\uE0B0' _imperium_right=$'\uE0B2'
 fi
@@ -144,6 +152,7 @@ if [[ ${IMPERIUM_ASCII:-0} == 1 ]]; then
   _imperium_badge='+' _imperium_cog='+' _imperium_standard='git'
   _imperium_skull='!' _imperium_arrow='>' _imperium_frame='+-'
   _imperium_left='>' _imperium_right='<'
+  _imperium_ahead='+' _imperium_behind='-'
 fi
 
 typeset -g _imperium_directory_end="%k%F{236}${_imperium_left}"
