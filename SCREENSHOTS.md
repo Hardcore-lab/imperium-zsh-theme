@@ -27,3 +27,11 @@ These are real conflicts in disposable Git repositories. The current operation a
 ![MERGE and CONFLICT beside the main branch](./imperium-merge-preview.png)
 
 ![REBASE and CONFLICT beside a detached commit](./imperium-rebase-preview.png)
+
+## Root shell indicator
+
+The red `ROOT` label appears next to the hostname when the shell runs with effective UID 0. The second capture uses a simulated effective UID to demonstrate the indicator.
+
+![Imperium in a regular shell](./imperium-user-preview.png)
+
+![Imperium showing the red ROOT label](./imperium-root-preview.png)
