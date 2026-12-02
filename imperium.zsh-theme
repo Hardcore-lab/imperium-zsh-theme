@@ -184,7 +184,12 @@ if [[ -n ${SSH_CONNECTION:-}${SSH_TTY:-}${SSH_CLIENT:-} ]]; then
   _imperium_host='%F{179}%m'
 fi
 
-PROMPT='%K{179}%F{233}%B ${_imperium_badge} IMPERIUM %b%F{179}%K{88}${_imperium_left}%F{230} %n@${_imperium_host} %F{88}%K{236}${_imperium_left}%F{255} ${_imperium_cog} ${_imperium_path} %F{236}${_imperium_git:-${_imperium_directory_end}}%k%f
+typeset -g _imperium_root=''
+if (( EUID == 0 )); then
+  _imperium_root=' %F{203}%BROOT%b'
+fi
+
+PROMPT='%K{179}%F{233}%B ${_imperium_badge} IMPERIUM %b%F{179}%K{88}${_imperium_left}%F{230} %n@${_imperium_host}${_imperium_root} %F{88}%K{236}${_imperium_left}%F{255} ${_imperium_cog} ${_imperium_path} %F{236}${_imperium_git:-${_imperium_directory_end}}%k%f
 %F{240}${_imperium_frame}%f %(?.%F{179}.%F{203})%B${_imperium_arrow}%b%f '
 RPROMPT='%(?..%F{88}${_imperium_right}%K{88}%F{230} ${_imperium_skull} EXCOMMUNICATUS %? %k)%F{236}${_imperium_right}%K{236}%F{179} ${_imperium_docker}${_imperium_duration}VOX ${_imperium_clock} %k%f'
 unset _imperium_full_prompt _imperium_full_rprompt
