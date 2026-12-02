@@ -18,7 +18,7 @@
 
 Imperium is a single theme file. Git is optional and is used only for the branch and working-tree status. The layout and filled separators are inspired by [Powerlevel10k](https://github.com/romkatv/powerlevel10k).
 
-The active prompt uses two lines. After you press Enter, the previous prompt shrinks to a chevron so the command and its output are easier to scan in terminal scrollback.
+The active prompt uses two lines. After you press Enter, the previous prompt shrinks to a chevron so the command and its output are easier to scan in terminal scrollback. The VOX clock stays on the right when there is room, along with the duration of a command that took more than three seconds.
 
 ## Installation
 

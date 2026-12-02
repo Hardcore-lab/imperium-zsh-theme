@@ -5,6 +5,7 @@ setopt prompt_percent prompt_subst
 
 typeset -gF _imperium_started_at=0
 typeset -g _imperium_duration=''
+typeset -g _imperium_clock=''
 typeset -g _imperium_default_path='%24<...<%2~%<<'
 typeset -g _imperium_path=$_imperium_default_path
 
@@ -20,6 +21,7 @@ _imperium_update_duration() {
   fi
   local LC_NUMERIC=C
   local -F elapsed
+  strftime -s _imperium_clock '%H:%M'
   _imperium_duration=''
   if (( _imperium_started_at > 0 )); then
     (( elapsed = EPOCHREALTIME - _imperium_started_at ))
@@ -34,7 +36,7 @@ _imperium_compact_prompt() {
   [[ $CONTEXT == start && ${IMPERIUM_TRANSIENT:-1} == 1 ]] || return 0
   typeset -g _imperium_full_prompt=$PROMPT _imperium_full_rprompt=$RPROMPT
   PROMPT='%F{179}${_imperium_arrow}%f '
-  RPROMPT=''
+  RPROMPT='%F{179}VOX ${_imperium_clock}${_imperium_duration}%f'
   zle .reset-prompt
 }
 
@@ -117,7 +119,7 @@ typeset -g _imperium_directory_end="%k%F{236}${_imperium_left}"
 
 PROMPT='%K{179}%F{233}%B ${_imperium_badge} IMPERIUM %b%F{179}%K{88}${_imperium_left}%F{230} %n@%m %F{88}%K{236}${_imperium_left}%F{255} ${_imperium_cog} ${_imperium_path} %F{236}${_imperium_git:-${_imperium_directory_end}}%k%f
 %F{240}${_imperium_frame}%f %(?.%F{179}.%F{203})%B${_imperium_arrow}%b%f '
-RPROMPT='%(?..%F{88}${_imperium_right}%K{88}%F{230} ${_imperium_skull} EXCOMMUNICATUS %? %k)%F{236}${_imperium_right}%K{236}%F{179} VOX %D{%H:%M}${_imperium_duration} %k%f'
+RPROMPT='%(?..%F{88}${_imperium_right}%K{88}%F{230} ${_imperium_skull} EXCOMMUNICATUS %? %k)%F{236}${_imperium_right}%K{236}%F{179} VOX ${_imperium_clock}${_imperium_duration} %k%f'
 unset _imperium_full_prompt _imperium_full_rprompt
 
 add-zsh-hook preexec _imperium_start_command
