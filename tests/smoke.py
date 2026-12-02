@@ -64,7 +64,8 @@ def main():
         try:
             fcntl.ioctl(terminal, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 150, 0, 0))
             read_prompt(terminal)
-            expect(run(f"source {shlex.quote(str(THEME))}"), "IMPERIUM", "VOX", "\ue0b0")
+            plugin = THEME.with_name("imperium.plugin.zsh")
+            expect(run(f"source {shlex.quote(str(plugin))}"), "IMPERIUM", "VOX", "\ue0b0")
             expect(run("cd forge"), "~/forge", "⚑ main")
             expect(run("cd src"), "~/forge/src", "⚑ main")
             expect(run(f"setopt promptbang; cd {shlex.quote(str(nested))}"),

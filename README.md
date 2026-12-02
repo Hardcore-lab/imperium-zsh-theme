@@ -49,6 +49,8 @@ source "$HOME/.zsh/themes/imperium.zsh-theme"
 
 Run `exec zsh` to start a new shell with Imperium. If you use `ZDOTDIR`, edit the `.zshrc` in that directory.
 
+Plugin managers can source [`imperium.plugin.zsh`](./imperium.plugin.zsh) from a checkout. Imperium loads from the same directory.
+
 ## Try it
 
 Run `sleep 4` to see the duration beside `VOX`, then run `false` to see `EXCOMMUNICATUS 1`. In a Git working tree, `⚑ main *` means you are on `main` and have local changes or untracked files. Nested paths keep the repository name and current directory, for example `forge/…/tests`.
