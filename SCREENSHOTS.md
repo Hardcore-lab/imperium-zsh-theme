@@ -30,6 +30,22 @@ Standalone Zsh in Alacritty on WSL with `IMPERIUM_ASCII=1`. The branch, shortene
 
 ![Standalone Zsh showing the full ASCII mode and command timer](./screenshots/imperium-ascii.png)
 
+## Docker and Git operations
+
+### Docker, command duration, and VOX
+
+The active prompt places the Docker count first, then the command duration, with the VOX clock at the far right. The count of two containers is simulated. The four-second command was timed in Zsh.
+
+![Docker 2, a 4.0-second command, and VOX at the right edge](./imperium-docker-preview.png)
+
+### Merge and rebase conflicts
+
+These captures show real conflicts in disposable Git repositories. The active operation and unresolved conflict appear together.
+
+![MERGE and CONFLICT beside the main branch](./imperium-merge-preview.png)
+
+![REBASE and CONFLICT beside a detached commit](./imperium-rebase-preview.png)
+
 ## Windows Terminal and Codex captures
 
 Fourteen captures from Windows Terminal and Codex are grouped by subject. The crops focus on the prompt and trim unused space in wide terminal windows.
