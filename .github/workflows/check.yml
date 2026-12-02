@@ -1,0 +1,24 @@
+name: Check theme
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  zsh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install Zsh
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsh
+      - name: Check syntax and interactive prompt
+        run: |
+          zsh -n imperium.zsh-theme
+          python3 tests/smoke.py

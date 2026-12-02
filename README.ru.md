@@ -74,6 +74,15 @@ source "$HOME/.zsh/themes/imperium.zsh-theme"
 
 В Oh My Zsh верни прежнее значение `ZSH_THEME`. В обычном Zsh удали добавленную строку `source`. Выполни `exec zsh`, чтобы применить изменение.
 
+## Проверка при разработке
+
+В Linux или WSL с установленными Git, Zsh и Python 3 выполни из корня репозитория проверку синтаксиса и интерактивный тест:
+
+```sh
+zsh -n imperium.zsh-theme
+python3 tests/smoke.py
+```
+
 ## Источники вдохновения и лицензия
 
 Imperium — независимый фанатский проект, вдохновлённый Империумом из Warhammer 40,000, вселенной Games Workshop. Двухстрочная раскладка и залитые переходы отсылают к [Powerlevel10k](https://github.com/romkatv/powerlevel10k). Тема доступна по [лицензии MIT](./LICENSE).

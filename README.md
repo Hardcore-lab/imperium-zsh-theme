@@ -74,6 +74,15 @@ The compact prompt keeps the clock and the previous command’s duration on the 
 
 In Oh My Zsh, change `ZSH_THEME` back to your previous theme. In standalone Zsh, remove the `source` line added above. Run `exec zsh` to apply the change.
 
+## Development
+
+From a checkout on Linux or WSL with Git, Zsh, and Python 3 installed, run the syntax check and the interactive smoke test:
+
+```sh
+zsh -n imperium.zsh-theme
+python3 tests/smoke.py
+```
+
 ## Credits and license
 
 Imperium is an independent fan project inspired by the Imperium of Man from Warhammer 40,000, a Games Workshop setting. The two-line layout and filled separators take inspiration from [Powerlevel10k](https://github.com/romkatv/powerlevel10k). The theme is available under the [MIT License](./LICENSE).
